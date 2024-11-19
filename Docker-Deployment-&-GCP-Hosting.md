@@ -16,6 +16,7 @@ This explains a little bit of how docker works
 FROM node:18-alpine 
 
 // Specifies what directory has all of our code. 
+
 // adds all our code to the image
 
 WORKDIR /app
@@ -31,13 +32,19 @@ RUN npm install
 COPY . .
 
 ARG AZURE_AD_CLIENT_ID
+
 ARG AZURE_AD_CLIENT_SECRET
+
 ARG AZURE_AD_TENANT_ID
+
 ARG NEXTAUTH_URL
 
 ENV AZURE_AD_CLIENT_ID=${AZURE_AD_CLIENT_ID}
+
 ENV AZURE_AD_CLIENT_SECRET=${AZURE_AD_CLIENT_SECRET}
+
 ENV AZURE_AD_TENANT_ID=${AZURE_AD_TENANT_ID}
+
 ENV NEXTAUTH_URL=${NEXTAUTH_URL}
 
 RUN npm run build
@@ -49,13 +56,19 @@ CMD ["npm", "start"]
 This portion of the code is only needed when uploading to GCP since the .env file is not included in the build
 `
 ARG AZURE_AD_CLIENT_ID
+
 ARG AZURE_AD_CLIENT_SECRET
+
 ARG AZURE_AD_TENANT_ID
+
 ARG NEXTAUTH_URL
 
 ENV AZURE_AD_CLIENT_ID=${AZURE_AD_CLIENT_ID}
+
 ENV AZURE_AD_CLIENT_SECRET=${AZURE_AD_CLIENT_SECRET}
+
 ENV AZURE_AD_TENANT_ID=${AZURE_AD_TENANT_ID}
+
 ENV NEXTAUTH_URL=${NEXTAUTH_URL}`
 
 ## .dockerignore file 
