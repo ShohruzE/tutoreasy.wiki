@@ -7,11 +7,12 @@ This explains a little bit of how docker works
 - https://www.youtube.com/watch?v=3OP-q55hOUI
 
 ## Dockerfile
-### docker comments are hashtags, but GitHub sees hashtags as headers so I am using '//'
-### also don't use quotes in your files
-`
+###### docker comments are hashtags, but GitHub sees hashtags as headers so I am using '//'
+###### also don't use quotes in your files
+
 //specify what image is needed to run our code
 // we can use node alpine, a smaller version of node
+
 FROM node:18-alpine 
 
 // Specifies what directory has all of our code. 
@@ -20,9 +21,11 @@ FROM node:18-alpine
 WORKDIR /app
 
 // specifies where the packages are so they can be installed
+
 COPY package.json .
 
 // shell command
+
 RUN npm install
 
 COPY . .
